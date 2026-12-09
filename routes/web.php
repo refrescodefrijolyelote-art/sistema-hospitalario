@@ -8,9 +8,9 @@ use App\Http\Controllers\EspecialidadController;
 
 Route::middleware('guest')->group(function () {
     Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
-    Route::post('/login', [AuthController::class, 'login'])->name('login.post');
+    Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:5,1')->name('login.post');
     Route::get('/registro', [AuthController::class, 'showRegistro'])->name('registro');
-    Route::post('/registro', [AuthController::class, 'registrar'])->name('registro.post');
+    Route::post('/registro', [AuthController::class, 'registrar'])->middleware('throttle:3,1')->name('registro.post');
 });
 
 Route::middleware('auth')->group(function () {
